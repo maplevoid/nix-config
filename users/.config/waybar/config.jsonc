@@ -1,38 +1,38 @@
 // -*- mode: jsonc -*-
-// needed apps: misson-center, pavucontrol, gnome-system-monitor
+// needed apps: mission-center, pavucontrol, gnome-system-monitor
 {
-    // "height": 32, auto height
+    "height": 26,
     "spacing": 0,
     "modules-left": [
         "cpu",
         "memory",
         "temperature",
         "battery",
-        "network",
-        "power-profiles-daemon"
+        "power-profiles-daemon",
+        "network"
     ],
     "modules-center": [
         "niri/workspaces"
     ],
     "modules-right": [
+        "keyboard-state",
         "pulseaudio",
         "backlight",
-        "keyboard-state",
         "tray",
         "clock",
         "custom/power"
     ],
     // left start -------------------------------------------------------------
     "cpu": {
-        "format": "{usage}% \uf4bc", // nf-oct-cpu
+        "format": "\uf4bc  {usage}%", // nf-oct-cpu
         "on-click": "gnome-system-monitor"
     },
     "memory": {
-        "format": "{}% \uefc5", // nf-fa-memory
+        "format": "\uefc5  {}%", // nf-fa-memory
         "on-click": "missioncenter"
     },
     "temperature": {
-        "format": "{temperatureC}°C \uf2c9", // nf-fa-temperature_half
+        "format": "\uf2c9  {temperatureC}°", // nf-fa-temperature_half
         "tooltip": false,
         "hwmon-path": "/tmp/waybar/coretemp_temp_input",
         "on-click": "missioncenter"
@@ -42,11 +42,11 @@
             "warning": 30,
             "critical": 15
         },
-        "format": "{capacity}% {icon}",
-        "format-full": "{capacity}% {icon}",
-        "format-charging": "{capacity}% \ueea1", // nf-fa-charging_station
-        "format-plugged": "{capacity}% \uf1e6", // nf-fa-plug
-        "format-alt": "{time} {icon}",
+        "format": "{icon}  {capacity}%",
+        "format-full": "{icon}  {capacity}%",
+        "format-charging": "\ueea1  {capacity}%", // nf-fa-charging_station
+        "format-plugged": "\uf1e6  {capacity}%", // nf-fa-plug
+        "format-alt": "{icon}  {time}",
         "format-icons": [
             "\uf244", // nf-fa-battery_0
             "\uf243", // nf-fa-battery_1
@@ -54,14 +54,6 @@
             "\uf241", // nf-fa-battery_3
             "\uf240" // nf-fa-battery_4
         ]
-    },
-    "network": {
-        "format-wifi": "{essid} ({signalStrength}%) \uf1eb", // nf-fa-wifi
-        "format-ethernet": "{ipaddr}/{cidr} \uef44", // nf-fa-ethernet
-        "tooltip-format": "{ifname} via {gwaddr} \uf0c1", // nf-fa-link
-        "format-linked": "{ifname} (No IP) \uf0c1", // nf-fa-link
-        "format-disconnected": "Disconnected \uf071", // nf-fa-warning
-        "format-alt": "{ifname}: {ipaddr}/{cidr}"
     },
     "power-profiles-daemon": {
         "format": "{icon}",
@@ -74,22 +66,38 @@
             "power-saver": "\uf06c" // nf-fa-leaf
         }
     },
+    "network": {
+        "format-wifi": "\uf1eb  {essid}", // nf-fa-wifi
+        "format-ethernet": "\uef44  {ipaddr}", // nf-fa-ethernet
+        "tooltip-format": "{ifname} ({signalStrength}%)\n{ipaddr}/{cidr} via {gwaddr}",
+        "format-linked": "\uf0c1  {ifname}", // nf-fa-link
+        "format-disconnected": "\uf071  Offline", // nf-fa-warning
+        "format-alt": "\uf1eb  {ipaddr}/{cidr}"
+    },
     // left end ---------------------------------------------------------------
-    /*
-    */
+
     // center start -----------------------------------------------------------
-    "niri/workspaces": {},
+    "niri/workspaces": {
+        "format": "{index}"
+    },
     // center end -------------------------------------------------------------
-    /*
-    */
+
     // right start ------------------------------------------------------------
+    "keyboard-state": {
+        "capslock": true,
+        "format": "{icon}",
+        "format-icons": {
+            "locked": "\uf023  CAPS", // nf-fa-lock
+            "unlocked": ""
+        }
+    },
     "pulseaudio": {
-        "format": "{volume}% {icon} {format_source}",
-        "format-bluetooth": "{volume}% {icon}\uf293 {format_source}", // nf-fa-bluetooth
-        "format-bluetooth-muted": "\uf466 {icon}\uf293 {format_source}", // nf-oct-mute nf-fa-bluetooth
-        "format-muted": "\uf466 {format_source}", // nf-oct-mute
-        "format-source": "  {volume}% \uf130", // nf-fa-microphone
-        "format-source-muted": " \uf131", // nf-fa-microphone_slash
+        "format": "{icon}  {volume}%{format_source}",
+        "format-bluetooth": "{icon} \uf293  {volume}%{format_source}", // nf-fa-bluetooth
+        "format-bluetooth-muted": "\uf466 \uf293{format_source}", // nf-oct-mute nf-fa-bluetooth
+        "format-muted": "\uf466  Muted{format_source}", // nf-oct-mute
+        "format-source": "",
+        "format-source-muted": "  \uf131", // nf-fa-microphone_slash
         "format-icons": {
             "headphone": "\uf025", // nf-fa-headphones
             "hands-free": "\udb81\udcc3", // nf-md-speaker
@@ -106,28 +114,23 @@
         "on-click": "pavucontrol"
     },
     "backlight": {
-        "format": "{percent}% {icon}",
+        "format": "{icon}  {percent}%",
         "format-icons": [
             "\udb80\udcde", // nf-md-brightness_5
             "\udb80\udcdf", // nf-md-brightness_6
-            "\udb80\udce0"  // nf-md-brightness_7
+            "\udb80\udce0" // nf-md-brightness_7
         ],
         "on-scroll-up": "brightnessctl set +5%",
         "on-scroll-down": "brightnessctl set 5%-"
     },
-    "keyboard-state": {
-        "capslock": true,
-        "format": "{name} {icon}",
-        "format-icons": {
-            "locked": "\uf023", // nf-fa-lock
-            "unlocked": "\uf09c" // nf-fa-unlock
-        }
-    },
     "tray": {
-        "spacing": 8
+        "icon-size": 14,
+        "spacing": 6
     },
     "clock": {
         "timezone": "Asia/Shanghai",
+        "format": "\uf017  {:%H:%M}", // nf-fa-clock_o
+        "format-alt": "\uf073  {:%Y-%m-%d %a}", // nf-fa-calendar
         "tooltip-format": "{calendar}",
         "calendar": {
             "mode": "month",
@@ -136,8 +139,7 @@
                 "weekdays": "<span color='#FFCB6B'><b>{}</b></span>",
                 "today": "<span color='#F07178'><b><u>{}</u></b></span>"
             }
-        },
-        "format-alt": "{:%Y-%m-%d}"
+        }
     },
     "custom/power": {
         "format": "\uf313", // nf-linux-nixos

@@ -16,6 +16,7 @@ in
   home.packages = with pkgs; [
     fd
     ripgrep
+    unstable.zellij-mcp-server
     unstable.codegraph
     unstable.rtk
   ];

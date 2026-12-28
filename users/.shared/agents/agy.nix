@@ -40,39 +40,49 @@ let
         pkgs.jq
         pkgs.unstable.rtk
         pkgs.unstable.codegraph
+        pkgs.unstable.zellij
+        pkgs.unstable.zellij-mcp-server
       ]
     }:$PATH"
 
-    settings_file="$HOME/.gemini/antigravity-cli/settings.json"
-    nix_settings="${config}/settings.json"
+    # merge the repo-managed JSON into the live file and keep local additions
+    merge_json() {
+      target="$1"
+      managed="$2"
 
-    if [ -L "$settings_file" ]; then
-      rm "$settings_file"
-    fi
+      if [ -L "$target" ]; then
+        rm "$target"
+      fi
 
-    mkdir -p "$HOME/.gemini/antigravity-cli"
-    tmp=$(mktemp "$HOME/.gemini/antigravity-cli/settings.json.XXXXXX")
+      mkdir -p "$(dirname "$target")"
+      tmp=$(mktemp "$target.XXXXXX")
 
-    if [ -f "$settings_file" ] && [ -s "$settings_file" ]; then
-      ${lib.getExe pkgs.jq} -s '.[0] * .[1]' "$settings_file" "$nix_settings" > "$tmp"
-    else
-      cp "$nix_settings" "$tmp"
-    fi
+      if [ -f "$target" ] && [ -s "$target" ]; then
+        ${lib.getExe pkgs.jq} -s '.[0] * .[1]' "$target" "$managed" > "$tmp"
+      else
+        cp "$managed" "$tmp"
+      fi
 
-    chmod 0600 "$tmp"
+      chmod 0600 "$tmp"
 
-    if [ ! -f "$settings_file" ] || ! cmp -s "$tmp" "$settings_file"; then
-      mv "$tmp" "$settings_file"
-    else
-      rm "$tmp"
-    fi
+      if [ ! -f "$target" ] || ! cmp -s "$tmp" "$target"; then
+        mv "$tmp" "$target"
+      else
+        rm "$tmp"
+      fi
+    }
+
+    merge_json "$HOME/.gemini/antigravity-cli/settings.json" "${config}/settings.json"
+    merge_json "$HOME/.gemini/config/mcp_config.json" "${config}/mcp.json"
 
     exec ${lib.getExe pkgs.llm-agents.antigravity-cli} "$@"
   '';
 in
 {
+  # the GUI sibling of agy, sharing ~/.gemini/config with it
   home.packages = [
     agy
+    pkgs.unstable.antigravity-hub
   ];
 
   # global instructions / system prompt for Antigravity

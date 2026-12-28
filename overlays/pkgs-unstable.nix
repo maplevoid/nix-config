@@ -4,8 +4,10 @@
     inherit (final.stdenv.hostPlatform) system;
 
     # unstable package overlays
-    # overlays = [
-    #   inputs.opencode.overlays.default
-    # ];
+    overlays = [
+      (import ./antigravity-hub.nix)
+      (import ./zellij.nix)
+      (import ./zellij-mcp.nix)
+    ];
   };
 }

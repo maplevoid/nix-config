@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "zellij": {
+      "command": "zellij-mcp-server",
+      "args": [],
+      "env": {
+        "RUST_LOG": "zellij_mcp_server=info"
+      },
+      "description": "Runs commands, background services, and interactive REPLs in Zellij panes and waits on them server-side"
+    }
+  }
+}

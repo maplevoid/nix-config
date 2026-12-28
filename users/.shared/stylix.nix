@@ -21,6 +21,9 @@
       sansSerif.name = "Noto Sans CJK SC";
       monospace.name = "AdwaitaMono Nerd Font";
     };
+
+    # Stylix's ~/.themes/adw-gtk3:ro symlink override breaks Flatpak Steam after HM rebuilds.
+    targets.gtk.flatpakSupport.enable = false;
   };
 
   xdg.configFile."swaylock/".source = ../.config/swaylock;
